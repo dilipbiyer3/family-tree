@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Family Tree</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,8 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 .canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 #br{position:absolute;left:0;top:0;overflow:visible}
 .node{position:absolute;width:0;height:0}
-.nb{position:absolute;left:0;top:0;transform:translate(-50%,-28px);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;width:124px;animation:pop .3s ease-out both}
+.stack{position:absolute;left:0;top:0;transform:translate(-50%,-28px);display:flex;flex-direction:column;align-items:center;width:136px}
+.nb{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;width:124px;animation:pop .3s ease-out both}
 .nb .av{width:56px;height:56px;font-size:1.6rem;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 -4px 0 rgba(0,0,0,.14);transition:transform .12s}
 .nb:hover .av{transform:scale(1.1)}
 .lab{background:rgba(255,255,255,.94);border-radius:14px;padding:2px 8px;font-weight:800;font-size:.82rem;line-height:1.15;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.08);max-width:124px}
@@ -96,7 +97,8 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 .node.path .av{border-color:var(--sun)}
 .node.me .av{box-shadow:0 0 0 5px var(--sun),0 0 0 9px rgba(255,201,60,.35)}
 .node.me .lab::before{content:"YOU";display:block;font-size:.65rem;letter-spacing:.08em;color:#b07a00}
-.tg{position:absolute;left:42px;top:30px;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:var(--leaf);color:#fff;font:700 1.05rem/1 var(--display);padding:0;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:pop .3s ease-out both}
+
+.tg{position:relative;margin-top:3px;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:var(--leaf);color:#fff;font:700 1.05rem/1 var(--display);padding:0;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:pop .3s ease-out both}
 .tg.open{background:#b9c7d8}
 .root .nb .av{width:76px;height:76px;font-size:2.2rem}
 @keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
@@ -115,6 +117,53 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 .legend .av.sp{outline:2px solid rgba(232,163,23,.6);outline-offset:-1px}
 .legend .av.gone::after{width:14px;height:14px;font-size:.55rem;right:-5px;top:-6px}
 .legend .link{width:30px;border-top:4px dotted #e8a317}
+
+.vpwrap{position:relative}
+.zoomfab{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.zoomfab button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f6fb8;font:700 1.5rem/1 var(--display);box-shadow:0 3px 0 var(--line),0 4px 12px rgba(38,51,77,.18);padding:0}
+.zoomfab button.small{font-size:.9rem}
+.zoomfab button:active{transform:translateY(2px)}
+.pick{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:#fff;border-radius:18px;padding:10px 10px 10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 0 var(--line),0 6px 18px rgba(38,51,77,.2)}
+.pick[hidden]{display:none}
+.ptxt{flex:1;min-width:0;font-weight:800;line-height:1.2}
+.ptxt span{color:#b07a00;display:block;font-size:.92rem}
+.pick button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:var(--sun);color:#4a3600;font-weight:800;box-shadow:0 3px 0 #e0aa1b}
+.back{margin-bottom:12px}
+html{-webkit-text-size-adjust:100%}
+button{-webkit-tap-highlight-color:transparent}
+.qbox{max-height:92dvh;overflow:auto}
+.viewport{height:clamp(420px,72vh,720px)}
+@supports (height:1dvh){.viewport{height:clamp(420px,72dvh,720px)}}
+@media (pointer:coarse){
+  .tg{width:38px;height:38px;font-size:1.4rem}
+  .pill{min-height:44px}
+  .opt{min-height:54px}
+  .sugg button{padding:12px 10px}
+}
+@media (max-width:640px){
+  .wrap{padding:10px 8px 48px}
+  .card{padding:14px;border-radius:22px;margin-top:12px}
+  .treecard{padding:10px 8px 10px}
+  .tbar{padding:2px 6px 0;margin-bottom:8px}
+  .tbar h2{font-size:1.25rem}
+  .tools .pill{padding:6px 12px;min-height:40px;font-size:.9rem}
+  header{padding:0}
+  .logo{width:52px;height:52px}
+  header h1{font-size:2rem}
+  header p{font-size:.95rem}
+  .ask h2{font-size:1.4rem}
+  .tinfo{display:none}
+  .viewport{border-radius:18px;border-width:2px}
+  .lab{font-size:.9rem}
+  .lab small,.lab em{font-size:.78rem}
+  .visit .av{width:64px;height:64px;font-size:2rem}
+  .visit h2{font-size:1.6rem}
+  .say{font-size:1.05rem}
+  .bubs{gap:10px}
+  .zoomnote{font-size:.8rem}
+  .legend{font-size:.8rem;gap:6px 12px}
+}
+@media (min-width:641px){.pick{left:auto;right:70px;max-width:380px}}
 /* quiz */
 .modal{position:fixed;inset:0;background:rgba(38,51,77,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .modal[hidden]{display:none}
@@ -143,16 +192,20 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 <section class="card ask" id="meCard"></section>
 <section class="card treecard">
   <div class="tbar"><h2>The family tree</h2>
-    <div class="tools"><button class="pill" id="zin" type="button" aria-label="Zoom in">+</button><button class="pill" id="zout" type="button" aria-label="Zoom out">&minus;</button><button class="pill" id="zfit" type="button">Fit</button><button class="pill sun" id="openall" type="button">Grow all branches</button><button class="pill" id="closeall" type="button">Fold up</button></div></div>
+    <div class="tools"><button class="pill sun" id="openall" type="button">Grow all</button><button class="pill" id="closeall" type="button">Fold up</button></div></div>
   <div class="tinfo" id="tinfo"></div>
-  <div class="viewport" id="vp"><div class="sizer" id="sizer"><div class="canvas" id="cv"><svg id="br"></svg></div></div></div>
+  <div class="vpwrap">
+    <div class="viewport" id="vp"><div class="sizer" id="sizer"><div class="canvas" id="cv"><svg id="br"></svg></div></div></div>
+    <div class="zoomfab"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit" aria-label="Fit the whole tree" class="small">Fit</button></div>
+    <div class="pick" id="pick" hidden><div class="ptxt" id="ptxt"></div><button type="button" id="pgo">See family</button></div>
+  </div>
   <div class="legend" aria-label="What the pictures mean">
     <span><i class="av" style="--c:#3ea6ff;background:#3ea6ff;display:grid;place-items:center">A</i>Born into the family</span>
     <span><i class="av sp" style="background:hsl(210 40% 72%);display:grid;place-items:center">B</i><b class="ring" style="display:inline-flex"><svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="#e8a317" stroke-width="2.6"/><circle cx="17" cy="9" r="5.6" fill="none" stroke="#f2c14e" stroke-width="2.6"/><path d="M12.2 3.6 A5.6 5.6 0 0 1 13.8 3.6" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M13 2.2l1.6 1.6-1.6 1.6-1.6-1.6z" fill="#9be7ff" stroke="#3ea6ff" stroke-width=".7"/></svg></b>Married in</span>
     <span><i class="av gone" style="display:grid;place-items:center">C</i>In loving memory</span>
     <span><i class="link"></i>Cousins who married</span>
   </div>
-  <p class="zoomnote">Tap a person to learn about them. Tap the green + to grow their branch. Drag to look around.</p>
+  <p class="zoomnote">Tap a person to learn about them. Tap the green + to grow their branch. Drag to look around, and pinch to zoom.</p>
 </section>
 <section class="card" id="stage"></section>
 </div>
@@ -297,6 +350,7 @@ function drawStage() {
   }
   const p = by[state.at], d = unit(p), mate = partner(p);
   st.innerHTML = "";
+  const bk = document.createElement("button"); bk.type = "button"; bk.className = "pill back"; bk.textContent = "\u2191 Back to the tree"; bk.onclick = () => document.querySelector(".treecard").scrollIntoView({ behavior: "smooth" }); st.appendChild(bk);
   const top = document.createElement("div"); top.className = "visit";
   const gen = d.g === 0 ? "The very first grandparents" : ["", "Grew up in the oldest generation", "Parent or grandparent age", "Grown-up age", "Kid age", "Little ones"][d.g] ? "" : "";
   top.innerHTML = `<span class="av${p.d ? " gone" : ""}" style="--c:${col(p)}">${esc(initial(p))}</span><div><h2>${esc(full(p))}</h2>
@@ -410,14 +464,15 @@ function drawTree() {
     const spAv = sp ? `<span class="ring">${RING}</span><span class="av sp${sp.d ? " gone" : ""}" style="background:${sp.s ? colSp(sp) : col(sp)}">${esc(initial(sp))}</span>` : "";
     b.innerHTML = `<span class="avs"><span class="av${p.d ? " gone" : ""}">${esc(initial(p))}</span>${spAv}</span><span class="lab">${starN(p)}${sp ? `<small>&amp; ${starN(sp)}</small>` : ""}${r ? `<em>${esc(cap(r.split(",")[0]))}</em>` : ""}</span>`;
     b.onclick = () => select(p.id);
-    n.appendChild(b);
+    const stack = document.createElement("div"); stack.className = "stack"; n.appendChild(stack);
+    stack.appendChild(b);
     if ((kids[p.id] || []).length) {
       const t = document.createElement("button"); t.type = "button"; const open = expanded.has(p.id);
       t.className = "tg" + (open ? " open" : ""); t.textContent = open ? "\u2212" : "+";
       t.setAttribute("aria-label", (open ? "Fold up " : "Grow ") + p.n + "'s branch");
       t.title = open ? "Fold this branch up" : "Grow this branch";
       t.onclick = e => { e.stopPropagation(); if (open) collapse(p.id); else expanded.add(p.id); drawTree(); focusOn(p.id); };
-      n.appendChild(t);
+      stack.appendChild(t);
     }
     cv.appendChild(n);
   });
@@ -425,6 +480,10 @@ function drawTree() {
   const s = $("tinfo");
   if (sel) { const t = state.me ? rel(state.me, state.at) : ""; s.innerHTML = `Selected: <b>${esc(by[state.at].n)}</b>${t && t !== "you" ? ` <span>is your ${esc(t)}</span>` : t === "you" ? " <span>(that's you!)</span>" : ""}`; }
   else s.textContent = "Nobody selected yet.";
+  const pk = $("pick");
+  if (sel) { const t = state.me ? rel(state.me, state.at) : ""; pk.hidden = false;
+    $("ptxt").innerHTML = esc(by[state.at].n) + (t && t !== "you" ? `<span>is your ${esc(t)}</span>` : t === "you" ? "<span>That's you!</span>" : "");
+  } else pk.hidden = true;
 }
 function collapse(id) { expanded.delete(id); (kids[id] || []).forEach(k => collapse(k.id)); }
 function applyScale() {
@@ -497,7 +556,15 @@ $("closeall").onclick = () => { expanded.clear(); expanded.add(root.id); state.a
 (() => { const vp = $("vp"); let d = null; vp.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.target.closest("button")) return; d = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop }; vp.classList.add("drag"); vp.setPointerCapture(e.pointerId); });
   vp.addEventListener("pointermove", e => { if (!d) return; vp.scrollLeft = d.l - (e.clientX - d.x); vp.scrollTop = d.t - (e.clientY - d.y); });
   const up = () => { d = null; vp.classList.remove("drag"); }; vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up); })();
-drawAll(); fit(); focusOn(state.at ? unitOf(state.at).id : root.id);
+$("pgo").onclick = () => $("stage").scrollIntoView({ behavior: "smooth" });
+(() => { const vp = $("vp"); let d0 = 0, s0 = 1;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  vp.addEventListener("touchstart", e => { if (e.touches.length === 2) { d0 = dist(e.touches); s0 = scale; } }, { passive: true });
+  vp.addEventListener("touchmove", e => { if (e.touches.length === 2 && d0) { e.preventDefault(); setScale(s0 * dist(e.touches) / d0, true); } }, { passive: false });
+  vp.addEventListener("touchend", () => { d0 = 0; }); })();
+drawAll();
+if (window.innerWidth < 640) setScale(.85, false); else fit();
+focusOn(state.at ? unitOf(state.at).id : root.id);
 </script>
 </body>
 </html>
