@@ -84,7 +84,7 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 .viewport.drag{cursor:grabbing}
 .sizer{position:relative}
 .canvas{position:absolute;left:0;top:0;transform-origin:0 0}
-.canvas svg{position:absolute;left:0;top:0;overflow:visible}
+#br{position:absolute;left:0;top:0;overflow:visible}
 .node{position:absolute;width:0;height:0}
 .nb{position:absolute;left:0;top:0;transform:translate(-50%,-28px);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;width:124px;animation:pop .3s ease-out both}
 .nb .av{width:56px;height:56px;font-size:1.6rem;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.14),inset 0 -4px 0 rgba(0,0,0,.14);transition:transform .12s}
@@ -106,15 +106,15 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
 .av.gone::after{content:"\2606";position:absolute;right:-6px;top:-8px;width:21px;height:21px;border-radius:50%;background:#fff;color:#7b6aa8;display:grid;place-items:center;font:800 .8rem/1 var(--body);box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .bub.gonebub{background:#eef1f6}
 .avs{display:flex;align-items:center}
-.avs .heart{color:var(--berry);font-size:1.05rem;line-height:1;margin:0 -5px;z-index:2;text-shadow:0 0 3px #fff,0 0 3px #fff}
-.nb .av.sp{width:44px;height:44px;font-size:1.25rem;border-style:dashed;border-color:#fff;outline:2px solid rgba(255,111,145,.55);outline-offset:-1px}
+.avs .ring{display:flex;margin:0 -1px;z-index:2}.avs .ring svg{width:28px;height:18px}
+.nb .av.sp{width:44px;height:44px;font-size:1.25rem;border-style:dashed;border-color:#fff;outline:2px solid rgba(232,163,23,.6);outline-offset:-1px}
 .root .nb .av.sp{width:60px;height:60px;font-size:1.7rem}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 4px 0;font-size:.85rem;font-weight:700;color:var(--soft);align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .av{width:24px;height:24px;font-size:.8rem;border:2px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.legend .av.sp{outline:2px solid rgba(255,111,145,.55);outline-offset:-1px}
+.legend .av.sp{outline:2px solid rgba(232,163,23,.6);outline-offset:-1px}
 .legend .av.gone::after{width:14px;height:14px;font-size:.55rem;right:-5px;top:-6px}
-.legend .link{width:30px;border-top:4px dotted var(--berry)}
+.legend .link{width:30px;border-top:4px dotted #e8a317}
 /* quiz */
 .modal{position:fixed;inset:0;background:rgba(38,51,77,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .modal[hidden]{display:none}
@@ -148,7 +148,7 @@ header p{margin:6px 0 0;color:var(--soft);font-weight:700}
   <div class="viewport" id="vp"><div class="sizer" id="sizer"><div class="canvas" id="cv"><svg id="br"></svg></div></div></div>
   <div class="legend" aria-label="What the pictures mean">
     <span><i class="av" style="--c:#3ea6ff;background:#3ea6ff;display:grid;place-items:center">A</i>Born into the family</span>
-    <span><i class="av sp" style="background:hsl(210 40% 72%);display:grid;place-items:center">B</i><b style="color:var(--berry)">&hearts;</b>Married in</span>
+    <span><i class="av sp" style="background:hsl(210 40% 72%);display:grid;place-items:center">B</i><b class="ring" style="display:inline-flex"><svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="#e8a317" stroke-width="2.6"/><circle cx="17" cy="9" r="5.6" fill="none" stroke="#f2c14e" stroke-width="2.6"/><path d="M12.2 3.6 A5.6 5.6 0 0 1 13.8 3.6" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M13 2.2l1.6 1.6-1.6 1.6-1.6-1.6z" fill="#9be7ff" stroke="#3ea6ff" stroke-width=".7"/></svg></b>Married in</span>
     <span><i class="av gone" style="display:grid;place-items:center">C</i>In loving memory</span>
     <span><i class="link"></i>Cousins who married</span>
   </div>
@@ -175,6 +175,8 @@ if (!by[state.me]) state.me = "";
 // colours: one per family
 const branches = (kids[root.id] || []).map(k => k.b);
 const hue = {}; branches.forEach((b, i) => hue[b] = Math.round(i * 36 + 8)); hue["Root"] = 210;
+const RING = `<svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="#e8a317" stroke-width="2.6"/><circle cx="17" cy="9" r="5.6" fill="none" stroke="#f2c14e" stroke-width="2.6"/><path d="M12.2 3.6 A5.6 5.6 0 0 1 13.8 3.6" stroke="#f2c14e" stroke-width="2.6" fill="none"/><path d="M13 2.2l1.6 1.6-1.6 1.6-1.6-1.6z" fill="#9be7ff" stroke="#3ea6ff" stroke-width=".7"/></svg>`;
+const RING_G = `<circle cx="9" cy="9" r="5.6" fill="#fff" stroke="#e8a317" stroke-width="2.6"/><circle cx="17" cy="9" r="5.6" fill="#fff" stroke="#f2c14e" stroke-width="2.6"/><path d="M13 2.2l1.6 1.6-1.6 1.6-1.6-1.6z" fill="#9be7ff" stroke="#3ea6ff" stroke-width=".7"/>`;
 const colSp = p => `hsl(${hue[p.b]} 42% 72%)`;
 const col = p => `hsl(${hue[p.b]} 62% 50%)`, tint = p => `hsl(${hue[p.b]} 85% 92%)`, dark = p => `hsl(${hue[p.b]} 60% 30%)`;
 const partner = p => p.sp ? by[p.sp] : null;
@@ -341,7 +343,7 @@ function drawAll() { if (state.me) expandPath(state.me); drawMe(); drawTree(); d
 
 // ---- the tree picture ----
 const expanded = new Set([root.id]);
-const SLOT = 136, GAP = 158, PAD = 70;
+const SLOT = 142, GAP = 158, PAD = 70;
 let scale = 1, pos = {}, canvasW = 0, canvasH = 0;
 const unitOf = id => unit(by[id]);
 function expandPath(id) {
@@ -391,7 +393,7 @@ function drawTree() {
   let links = "";
   order.forEach(p => { const q = p.sp ? by[p.sp] : null;
     if (q && !q.s && !p.s && pos[q.id] && p.id < q.id) { const a = pos[p.id], c = pos[q.id], y = a.py - 38, mx = (a.px + c.px) / 2;
-      links += `<path d="M${a.px},${y} Q${mx},${y - 80} ${c.px},${y}" stroke="#ff6f91" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><text x="${mx}" y="${y - 44}" text-anchor="middle" font-size="24" fill="#ff6f91">\u2665</text>`; } });
+      links += `<path d="M${a.px},${y} Q${mx},${y - 80} ${c.px},${y}" stroke="#e8a317" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><g transform="translate(${mx - 17},${y - 66}) scale(1.3)">${RING_G}</g>`; } });
   svg.innerHTML = g + gold + links;
   // people
   cv.querySelectorAll(".node").forEach(n => n.remove());
@@ -405,7 +407,7 @@ function drawTree() {
     b.style.setProperty("--c", col(p));
     b.setAttribute("aria-label", coupleName(p));
     const starN = x => (x.d ? "\u2606 " : "") + esc(x.n);
-    const spAv = sp ? `<span class="heart">\u2665</span><span class="av sp${sp.d ? " gone" : ""}" style="background:${sp.s ? colSp(sp) : col(sp)}">${esc(initial(sp))}</span>` : "";
+    const spAv = sp ? `<span class="ring">${RING}</span><span class="av sp${sp.d ? " gone" : ""}" style="background:${sp.s ? colSp(sp) : col(sp)}">${esc(initial(sp))}</span>` : "";
     b.innerHTML = `<span class="avs"><span class="av${p.d ? " gone" : ""}">${esc(initial(p))}</span>${spAv}</span><span class="lab">${starN(p)}${sp ? `<small>&amp; ${starN(sp)}</small>` : ""}${r ? `<em>${esc(cap(r.split(",")[0]))}</em>` : ""}</span>`;
     b.onclick = () => select(p.id);
     n.appendChild(b);
