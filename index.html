@@ -321,7 +321,7 @@ function bubble(p, opts = {}) {
   b.style.setProperty("--c", col(p)); b.style.setProperty("--tint", tint(p)); b.style.setProperty("--c-dark", dark(p));
   let r = "";
   if (state.me) { const t = rel(state.me, p.id); if (t) r = t === "you" ? "That's you!" : cap(t); }
-  b.innerHTML = `<span class="av${p.d ? " gone" : ""}">${esc(initial(p))}</span><span class="t"><span class="nm">${esc(p.n)}</span>${p.k ? `<span class="nk">called ${esc(p.k)}</span>` : ""}${r ? `<span class="rl">${esc(r)}</span>` : ""}${p.d ? `<span class="nk">&#9734; In loving memory</span>` : ""}</span>`;
+  b.innerHTML = `<span class="av${p.d ? " gone" : ""}">${esc(initial(p))}</span><span class="t"><span class="nm">${esc(p.n)}</span>${p.k ? `<span class="nk">called ${esc(p.k)}</span>` : ""}${r ? `<span class="rl">${esc(r)}</span>` : ""}</span>`;
   b.onclick = () => visit(p.id);
   return b;
 }
@@ -354,7 +354,7 @@ function drawStage() {
   const top = document.createElement("div"); top.className = "visit";
   const gen = d.g === 0 ? "The very first grandparents" : ["", "Grew up in the oldest generation", "Parent or grandparent age", "Grown-up age", "Kid age", "Little ones"][d.g] ? "" : "";
   top.innerHTML = `<span class="av${p.d ? " gone" : ""}" style="--c:${col(p)}">${esc(initial(p))}</span><div><h2>${esc(full(p))}</h2>
-    <div class="meta">${p.b === "Root" ? "The very first grandparents" : esc(p.b) + " family"}${mate ? " · married to " + esc(mate.n) : ""}${p.d ? " · &#9734; In loving memory" : ""}</div></div>`;
+    <div class="meta">${p.b === "Root" ? "The very first grandparents" : esc(p.b) + " family"}${mate ? " · married to " + esc(mate.n) : ""}</div></div>`;
   st.appendChild(top);
   if (state.me) {
     const t = rel(state.me, p.id);
